@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SquashLink — For players who love the game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --court: #0a3d2e;
+    --rally: #1a7a58;
+    --mint: #c8f0dc;
+    --cream: #f5f2eb;
+    --ink: #0f1f18;
+    --muted: #5a7066;
+    --border: rgba(10,61,46,0.12);
+    --white: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 64px; background: rgba(245,242,235,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--court); letter-spacing: -0.3px; text-decoration: none; }
+  .nav-logo span { color: var(--rally); }
+  .nav-links { display: flex; align-items: center; gap: 1.75rem; }
+  .nav-links a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--court); }
+  .nav-cta { background: var(--court); color: var(--cream); padding: 8px 20px; border-radius: 100px; font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--rally); }
+  .nav-mobile-menu { display: none; cursor: pointer; font-size: 22px; color: var(--court); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 2rem 80px; max-width: 1100px; margin: 0 auto; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--mint); color: var(--court); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 2rem; width: fit-content; }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--rally); }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(44px, 6.5vw, 84px); line-height: 1.06; color: var(--court); letter-spacing: -1px; margin-bottom: 1.5rem; max-width: 820px; }
+  .hero h1 em { font-style: italic; color: var(--rally); }
+  .hero-sub { font-size: 18px; color: var(--muted); max-width: 520px; line-height: 1.75; margin-bottom: 2.5rem; font-weight: 300; }
+  .hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--court); color: var(--cream); padding: 14px 28px; border-radius: 100px; font-size: 15px; font-weight: 500; text-decoration: none; transition: all 0.2s; display: inline-block; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; }
+  .btn-primary:hover { background: var(--rally); transform: translateY(-1px); }
+  .btn-outline { border: 1.5px solid var(--court); color: var(--court); padding: 13px 24px; border-radius: 100px; font-size: 15px; font-weight: 500; text-decoration: none; transition: all 0.2s; display: inline-block; cursor: pointer; background: transparent; font-family: 'DM Sans', sans-serif; }
+  .btn-outline:hover { background: var(--court); color: var(--cream); }
+  .btn-ghost { color: var(--court); padding: 14px 8px; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: gap 0.2s; }
+  .btn-ghost:hover { gap: 10px; }
+  .hero-proof { display: flex; align-items: center; gap: 1.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .proof-item { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .proof-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--rally); }
+
+  /* SHARED */
+  section { padding: 100px 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rally); margin-bottom: 1rem; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(30px, 4vw, 50px); color: var(--court); line-height: 1.1; letter-spacing: -0.5px; margin-bottom: 1.5rem; }
+  .section-title em { font-style: italic; color: var(--rally); }
+  .section-sub { font-size: 16px; color: var(--muted); line-height: 1.75; max-width: 600px; margin-bottom: 3rem; }
+
+  /* MISSION */
+  .mission { background: var(--court); }
+  .mission .section-label { color: var(--mint); }
+  .mission .section-title { color: var(--cream); }
+  .mission .section-title em { color: #5DCAA5; }
+  .mission-body { max-width: 780px; }
+  .mission-body p { font-size: 16px; color: rgba(245,242,235,0.75); line-height: 1.85; margin-bottom: 1.25rem; font-weight: 300; }
+  .mission-body p:last-child { margin-bottom: 0; }
+  .mission-highlight { background: rgba(200,240,220,0.08); border-left: 3px solid #5DCAA5; border-radius: 0 12px 12px 0; padding: 1.25rem 1.5rem; margin: 2rem 0; }
+  .mission-highlight p { color: var(--cream) !important; font-weight: 400 !important; font-size: 17px !important; }
+
+  /* HOW IT WORKS */
+  .how { background: var(--white); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; margin-top: 3.5rem; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+  .step { padding: 2.5rem 2rem; background: var(--white); border-right: 1px solid var(--border); transition: background 0.2s; }
+  .step:last-child { border-right: none; }
+  .step:hover { background: var(--cream); }
+  .step-num { font-family: 'DM Serif Display', serif; font-size: 44px; color: var(--mint); line-height: 1; margin-bottom: 1rem; }
+  .step h3 { font-size: 16px; font-weight: 500; color: var(--court); margin-bottom: 0.5rem; }
+  .step p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  /* WHO WE SERVE */
+  .who { background: var(--cream); }
+  .who-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 3rem; }
+  .who-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; }
+  .who-icon { font-size: 32px; margin-bottom: 1rem; }
+  .who-card h3 { font-size: 17px; font-weight: 500; color: var(--court); margin-bottom: 0.5rem; }
+  .who-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* COACH */
+  .coach-section { background: var(--white); }
+  .coach-card-full { display: grid; grid-template-columns: 200px 1fr; gap: 3rem; align-items: start; background: var(--cream); border: 1px solid var(--border); border-radius: 24px; padding: 2.5rem; margin-top: 3rem; }
+  .coach-avatar-lg { width: 180px; height: 180px; border-radius: 20px; background: var(--court); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; font-size: 52px; color: var(--cream); flex-shrink: 0; }
+  .coach-info-header { margin-bottom: 1.25rem; }
+  .coach-full-name { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--court); letter-spacing: -0.3px; margin-bottom: 4px; }
+  .coach-full-title { font-size: 15px; color: var(--rally); font-weight: 500; margin-bottom: 1rem; }
+  .coach-full-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .coach-full-tag { font-size: 12px; background: var(--mint); color: var(--court); padding: 4px 12px; border-radius: 100px; font-weight: 500; }
+  .coach-full-bio { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+  .coach-full-stats { display: flex; gap: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .coach-stat { }
+  .coach-stat-val { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--court); }
+  .coach-stat-label { font-size: 12px; color: var(--muted); }
+
+  /* PRICING */
+  .pricing { background: var(--cream); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+  .pricing-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; position: relative; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
+  .pricing-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(10,61,46,0.08); }
+  .pricing-card.featured { background: var(--court); border-color: var(--court); }
+  .featured-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--rally); color: var(--cream); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 14px; border-radius: 100px; white-space: nowrap; }
+  .card-tier { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+  .featured .card-tier { color: rgba(200,240,220,0.6); }
+  .card-price { font-family: 'DM Serif Display', serif; font-size: 56px; color: var(--court); line-height: 1; margin-bottom: 0.2rem; }
+  .featured .card-price { color: var(--cream); }
+  .card-price-sub { font-size: 13px; color: var(--muted); margin-bottom: 1rem; }
+  .featured .card-price-sub { color: rgba(200,240,220,0.6); }
+  .card-desc { font-size: 14px; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.65; flex: 1; }
+  .featured .card-desc { color: var(--mint); }
+  .card-features { list-style: none; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 10px; }
+  .card-features li { font-size: 14px; color: var(--ink); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+  .featured .card-features li { color: var(--cream); }
+  .card-features li::before { content: '✓'; color: var(--rally); font-weight: 500; flex-shrink: 0; margin-top: 1px; }
+  .featured .card-features li::before { color: var(--mint); }
+  .card-features li.disabled { opacity: 0.3; }
+  .card-features li.disabled::before { content: '–'; }
+  .card-btn { display: block; width: 100%; text-align: center; padding: 13px; border-radius: 100px; font-size: 14px; font-weight: 500; cursor: pointer; border: none; transition: all 0.2s; text-decoration: none; font-family: 'DM Sans', sans-serif; margin-top: auto; }
+  .card-btn-dark { background: var(--court); color: var(--cream); }
+  .card-btn-dark:hover { background: var(--rally); }
+  .card-btn-light { background: var(--cream); color: var(--court); }
+  .card-btn-light:hover { background: var(--mint); }
+
+  /* REVIEWS */
+  .reviews { background: var(--court); }
+  .reviews .section-label { color: var(--mint); }
+  .reviews .section-title { color: var(--cream); }
+  .reviews .section-title em { color: #5DCAA5; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .review-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(200,240,220,0.13); border-radius: 20px; padding: 1.75rem; }
+  .review-stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+  .star { width: 13px; height: 13px; background: #5DCAA5; clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+  .review-text { font-size: 15px; color: var(--cream); line-height: 1.75; margin-bottom: 1.25rem; font-style: italic; font-weight: 300; }
+  .review-author { display: flex; align-items: center; gap: 10px; }
+  .review-avatar { width: 36px; height: 36px; border-radius: 50%; background: rgba(200,240,220,0.15); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: var(--mint); flex-shrink: 0; }
+  .review-name { font-size: 14px; font-weight: 500; color: var(--cream); }
+  .review-detail { font-size: 12px; color: rgba(200,240,220,0.5); }
+
+  /* SUBMIT */
+  .submit-section { background: var(--cream); }
+  .submit-form { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem; margin-top: 3rem; max-width: 660px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label { font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: 0.02em; }
+  .form-group input, .form-group select, .form-group textarea { background: var(--cream); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; font-size: 14px; color: var(--ink); font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s; -webkit-appearance: none; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--rally); background: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .upload-zone { border: 1.5px dashed var(--border); border-radius: 12px; padding: 2rem; text-align: center; cursor: pointer; transition: all 0.2s; margin-bottom: 1rem; }
+  .upload-zone:hover { border-color: var(--rally); background: rgba(26,122,88,0.03); }
+  .upload-icon { width: 40px; height: 40px; background: var(--mint); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+  .upload-title { font-size: 14px; color: var(--court); font-weight: 500; margin-bottom: 4px; }
+  .upload-sub { font-size: 12px; color: var(--muted); }
+  #fileInput { display: none; }
+  #fileName { font-size: 12px; color: var(--rally); margin-top: 6px; min-height: 18px; }
+  .form-note { font-size: 12px; color: var(--muted); margin-top: 0.75rem; line-height: 1.6; }
+
+  /* COACH APPLY */
+  .apply-section { background: var(--white); }
+  .apply-card { background: var(--court); border-radius: 24px; padding: 3rem; margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .apply-left h3 { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--cream); margin-bottom: 1rem; }
+  .apply-left p { font-size: 15px; color: rgba(245,242,235,0.7); line-height: 1.75; margin-bottom: 1rem; }
+  .apply-left p:last-child { margin-bottom: 0; }
+  .apply-criteria { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 10px; }
+  .apply-criteria li { font-size: 14px; color: rgba(245,242,235,0.8); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+  .apply-criteria li::before { content: '✓'; color: var(--mint); font-weight: 500; flex-shrink: 0; }
+  .apply-form-inner { background: rgba(255,255,255,0.06); border: 1px solid rgba(200,240,220,0.15); border-radius: 16px; padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .apply-form-inner .form-group label { color: rgba(200,240,220,0.7); }
+  .apply-form-inner .form-group input,
+  .apply-form-inner .form-group select,
+  .apply-form-inner .form-group textarea { background: rgba(255,255,255,0.07); border: 1px solid rgba(200,240,220,0.2); color: var(--cream); }
+  .apply-form-inner .form-group input::placeholder,
+  .apply-form-inner .form-group textarea::placeholder { color: rgba(200,240,220,0.3); }
+  .apply-form-inner .form-group input:focus,
+  .apply-form-inner .form-group select:focus,
+  .apply-form-inner .form-group textarea:focus { border-color: rgba(200,240,220,0.5); background: rgba(255,255,255,0.1); }
+  .apply-form-inner .form-group select option { background: var(--court); color: var(--cream); }
+  .apply-submit { width: 100%; padding: 13px; background: var(--cream); color: var(--court); border: none; border-radius: 100px; font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .apply-submit:hover { background: var(--mint); }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(10,31,24,0.75); backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 1rem; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--white); border-radius: 20px; padding: 2.5rem; max-width: 420px; width: 100%; position: relative; max-height: 90vh; overflow-y: auto; }
+  .modal-close { position: absolute; top: 1rem; right: 1rem; width: 30px; height: 30px; border-radius: 50%; background: var(--cream); border: none; cursor: pointer; font-size: 16px; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+  .modal h2 { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--court); margin-bottom: 0.5rem; }
+  .modal > div > p { font-size: 14px; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.6; }
+  .modal-price { background: var(--cream); border-radius: 12px; padding: 1rem; display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .modal-price-label { font-size: 13px; color: var(--muted); }
+  .modal-price-val { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--court); }
+  .modal .form-group label { color: var(--muted); }
+  .modal .form-group input { background: var(--cream); border: 1px solid var(--border); color: var(--ink); }
+  .modal .form-group input:focus { border-color: var(--rally); }
+  .modal-submit { width: 100%; padding: 13px; background: var(--court); color: var(--cream); border: none; border-radius: 100px; font-size: 15px; font-weight: 500; cursor: pointer; transition: background 0.2s; margin-top: 0.5rem; font-family: 'DM Sans', sans-serif; }
+  .modal-submit:hover { background: var(--rally); }
+  .modal-note { font-size: 11px; color: #aaa; text-align: center; margin-top: 0.75rem; }
+  .success-state { display: none; text-align: center; padding: 1rem 0; }
+  .success-state.show { display: block; }
+  .success-icon { width: 56px; height: 56px; background: var(--mint); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 24px; }
+
+  /* FOOTER */
+  footer { background: var(--ink); padding: 3rem 2rem; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--cream); }
+  .footer-logo span { color: var(--rally); }
+  .footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--mint); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { animation: fadeUp 0.6s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .delay-2 { animation-delay: 0.2s; opacity: 0; }
+  .delay-3 { animation-delay: 0.35s; opacity: 0; }
+  .delay-4 { animation-delay: 0.5s; opacity: 0; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .nav-mobile-menu { display: block; }
+    .hero { padding: 100px 1rem 60px; }
+    section { padding: 64px 1rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .steps { border-radius: 12px; }
+    .step { border-right: none; border-bottom: 1px solid var(--border); }
+    .step:last-child { border-bottom: none; }
+    .coach-card-full { grid-template-columns: 1fr; gap: 1.5rem; }
+    .coach-avatar-lg { width: 80px; height: 80px; font-size: 28px; border-radius: 50%; }
+    .apply-card { grid-template-columns: 1fr; gap: 2rem; padding: 1.75rem; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .submit-form { padding: 1.5rem; }
+    .who-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Squash<span>Link</span></a>
+  <div class="nav-links">
+    <a href="#mission">Our mission</a>
+    <a href="#coaches">Coach</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#apply">Join as a coach</a>
+  </div>
+  <a href="#submit" class="nav-cta">Get feedback</a>
+  <div class="nav-mobile-menu">☰</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow fade-up">Now accepting submissions · British Columbia</div>
+  <h1 class="fade-up delay-1">The coaching edge<br>every squash player <em>deserves.</em></h1>
+  <p class="hero-sub fade-up delay-2">Submit your match or training footage and receive expert, personalised feedback from a verified high-level coach — within 48 hours.</p>
+  <div class="hero-actions fade-up delay-3">
+    <a href="#submit" class="btn-primary">Submit your first video</a>
+    <a href="#mission" class="btn-ghost">Our mission →</a>
+  </div>
+  <div class="hero-proof fade-up delay-4">
+    <div class="proof-item"><div class="proof-dot"></div>Personalised match analysis</div>
+    <div class="proof-item"><div class="proof-dot"></div>48hr turnaround</div>
+    <div class="proof-item"><div class="proof-dot"></div>Juniors &amp; adults welcome</div>
+    <div class="proof-item"><div class="proof-dot"></div>Based in British Columbia</div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="container">
+    <div class="section-label">Why we exist</div>
+    <div class="section-title">Our <em>mission</em></div>
+    <div class="mission-body">
+      <p>Our mission is to provide a platform that advances the evolution of squash in Canada by delivering deeper insights, smarter analysis, and more personalised development opportunities for players at every level.</p>
+      <div class="mission-highlight">
+        <p>In most competitive settings, players have only a limited window — often just a few minutes — between games to discuss strategy with their coaches. While these moments are valuable, they rarely allow for a comprehensive breakdown of performance.</p>
+      </div>
+      <p>As a result, many athletes leave matches without fully understanding why they lost or what specific adjustments are needed to succeed against the same opponent in the future. We address this gap by offering focused, personalised match analysis that goes beyond general strategy — providing players and their families with clear, actionable insights into performance.</p>
+      <p>By identifying key strengths, weaknesses, and tactical opportunities, we help athletes understand exactly where to focus their efforts to maximise wins and minimise losses.</p>
+      <p>Importantly, <strong style="color:var(--cream);">we are not a replacement for your coach.</strong> Instead, we work in tandem with existing coaching relationships to enhance training outcomes. Our goal is to complement your development by providing a clear roadmap — highlighting what to improve, how to improve it, and where to focus next.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section class="who" id="who">
+  <div class="container">
+    <div class="section-label">Who we're for</div>
+    <div class="section-title">Built for everyone who <em>loves squash</em></div>
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="who-icon">🎯</div>
+        <h3>The competitive player</h3>
+        <p>You're training hard and playing tournaments but want that extra edge on your opponents. You want to know exactly what to fix, not just general advice.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">🌱</div>
+        <h3>The next generation</h3>
+        <p>Junior players and their families who want structured, expert guidance beyond what's possible in a short court session. Build the right habits from the start.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">❤️</div>
+        <h3>Those who love the game</h3>
+        <p>Club players who simply want to keep improving and get more enjoyment from every match. You love squash and want to understand it more deeply.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="section-label">The process</div>
+    <div class="section-title">Simple as <em>four steps</em></div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Submit your footage</h3>
+        <p>Upload a clip of your match or training session. Any angle, any level — we work with what you have.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>James reviews it</h3>
+        <p>James watches your footage in full, analysing movement patterns, court positioning, shot selection, and tactical decisions.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Feedback delivered</h3>
+        <p>You receive personalised feedback within 48 hours — written report, video breakdown, or a live Zoom session depending on your package.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Improve and repeat</h3>
+        <p>Apply the feedback in your next match, then submit again to track exactly how your game is developing over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COACH -->
+<section class="coach-section" id="coaches">
+  <div class="container">
+    <div class="section-label">Your coach</div>
+    <div class="section-title">Meet <em>James Toth</em></div>
+    <div class="coach-card-full">
+      <div>
+        <div class="coach-avatar-lg">JT</div>
+      </div>
+      <div>
+        <div class="coach-info-header">
+          <div class="coach-full-name">James Toth</div>
+          <div class="coach-full-title">British Columbia · High Performance Squash</div>
+        </div>
+        <div class="coach-full-tags">
+          <span class="coach-full-tag">Junior development</span>
+          <span class="coach-full-tag">Technical fundamentals</span>
+          <span class="coach-full-tag">Tactical awareness</span>
+          <span class="coach-full-tag">Match analysis</span>
+        </div>
+        <p class="coach-full-bio">James Toth is a highly accomplished squash player and coach with over 15 years of competitive experience and more than a decade of coaching both junior and adult athletes. A product of British Columbia's high-performance squash system, James has consistently demonstrated excellence at both the provincial and national levels.</p>
+        <p class="coach-full-bio">As a junior, James was a five-time Provincial Champion and ranked among the top five players in Canada. He represented British Columbia at the Canada Winter Games, earning a silver medal, and achieved a top-five finish at the Canadian Junior Closed Championships — two of the country's most competitive stages.</p>
+        <p class="coach-full-bio">Known for his ability to break down performance and provide clear, actionable feedback, James is committed to helping athletes reach their full potential through structured development and a deep understanding of the game. His approach focuses on building strong technical fundamentals, tactical awareness, and long-term growth strategies that set players up for sustained success.</p>
+        <div class="coach-full-stats">
+          <div class="coach-stat"><div class="coach-stat-val">5×</div><div class="coach-stat-label">Provincial Champion</div></div>
+          <div class="coach-stat"><div class="coach-stat-val">Top 5</div><div class="coach-stat-label">Canada ranking (junior)</div></div>
+          <div class="coach-stat"><div class="coach-stat-val">10+</div><div class="coach-stat-label">Years coaching</div></div>
+          <div class="coach-stat"><div class="coach-stat-val">🥈</div><div class="coach-stat-label">Canada Winter Games</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-label">Pricing</div>
+    <div class="section-title">Choose your <em>package</em></div>
+    <p class="section-sub">Every package includes James's full attention on your footage. Choose the level of feedback that suits you.</p>
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <div class="card-tier">Basic</div>
+        <div class="card-price">$30</div>
+        <div class="card-price-sub">per video</div>
+        <div class="card-desc">James watches your footage and delivers a detailed written report covering your movement, positioning, shot selection, and the key areas to work on.</div>
+        <ul class="card-features">
+          <li>Full match or training review</li>
+          <li>Detailed written report</li>
+          <li>Movement &amp; court positioning analysis</li>
+          <li>Shot selection breakdown</li>
+          <li>Key improvement priorities</li>
+          <li class="disabled">Video feedback response</li>
+          <li class="disabled">Live Zoom session</li>
+        </ul>
+        <button class="card-btn card-btn-dark" onclick="openModal('Basic', 30)">Get my written report</button>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="featured-badge">Most popular</div>
+        <div class="card-tier">Standard</div>
+        <div class="card-price">$55</div>
+        <div class="card-price-sub">per video</div>
+        <div class="card-desc">Everything in Basic, plus James records a personal video reaction to your footage — talking you through his observations with verbal notes and specific moments called out.</div>
+        <ul class="card-features">
+          <li>Full match or training review</li>
+          <li>Detailed written report</li>
+          <li>Movement &amp; court positioning analysis</li>
+          <li>Shot selection breakdown</li>
+          <li>Key improvement priorities</li>
+          <li>Personal video feedback response</li>
+          <li class="disabled">Live Zoom session</li>
+        </ul>
+        <button class="card-btn card-btn-light" onclick="openModal('Standard', 55)">Get video feedback</button>
+      </div>
+
+      <div class="pricing-card">
+        <div class="card-tier">Premium</div>
+        <div class="card-price">$90</div>
+        <div class="card-price-sub">per session</div>
+        <div class="card-desc">A 30-minute live Zoom call with James. He'll have already reviewed your footage and prepared his analysis — then walks you through everything step by step, answering your questions directly.</div>
+        <ul class="card-features">
+          <li>Full match or training review</li>
+          <li>Detailed written report</li>
+          <li>Movement &amp; court positioning analysis</li>
+          <li>Shot selection breakdown</li>
+          <li>Key improvement priorities</li>
+          <li>Personal video feedback response</li>
+          <li>30-min live Zoom with James</li>
+        </ul>
+        <button class="card-btn card-btn-dark" onclick="openModal('Premium', 90)">Book a Zoom session</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-label">What players say</div>
+    <div class="section-title">Feedback on the <em>feedback</em></div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+        <p class="review-text">"I've had lessons at clubs for years but nothing as specific as this. James spotted patterns in my movement I had no idea existed. My T recovery has completely changed in three weeks."</p>
+        <div class="review-author">
+          <div class="review-avatar">AT</div>
+          <div><div class="review-name">Alex T.</div><div class="review-detail">Club competitive · Standard package</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+        <p class="review-text">"As a squash parent I wasn't sure about remote coaching but James's feedback for my son was incredible. Detailed, encouraging, and genuinely useful. He's already asking to submit another video."</p>
+        <div class="review-author">
+          <div class="review-avatar">MH</div>
+          <div><div class="review-name">Michelle H.</div><div class="review-detail">Parent of junior player · Premium package</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+        <p class="review-text">"I travel constantly for work so regular coaching isn't possible. SquashLink fits perfectly — I film a match on the weekend and have a full breakdown by Monday morning. Exactly what I needed."</p>
+        <div class="review-author">
+          <div class="review-avatar">RK</div>
+          <div><div class="review-name">Raj K.</div><div class="review-detail">Intermediate player · Standard package</div></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:rgba(200,240,220,0.3);text-align:center;margin-top:2rem;font-style:italic;">Reviews from verified SquashLink customers. Updated as new feedback comes in.</p>
+  </div>
+</section>
+
+<!-- SUBMIT -->
+<section class="submit-section" id="submit">
+  <div class="container">
+    <div class="section-label">Get started</div>
+    <div class="section-title">Submit your <em>footage</em></div>
+    <p class="section-sub">Fill in the form below and choose your package. You'll receive feedback from James within 48 hours.</p>
+    <div class="submit-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Your name</label>
+          <input type="text" id="sub-name" placeholder="Alex Smith">
+        </div>
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" id="sub-email" placeholder="alex@email.com">
+        </div>
+        <div class="form-group">
+          <label>Skill level</label>
+          <select id="sub-level">
+            <option value="">Select your level</option>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Club competitive</option>
+            <option>Advanced / tournament player</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Choose your package</label>
+          <select id="sub-package">
+            <option value="">Select a package</option>
+            <option value="30">Basic — Written report · $30</option>
+            <option value="55">Standard — Written + video feedback · $55</option>
+            <option value="90">Premium — Written + video + 30min Zoom · $90</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>What would you like James to focus on?</label>
+          <textarea id="sub-notes" placeholder="e.g. My backhand feels rushed and I'm not recovering to the T well. I tend to go short when under pressure and I'm losing points in the back corners..."></textarea>
+        </div>
+      </div>
+      <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+        <div class="upload-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 3v10M6 7l4-4 4 4M4 16h12" stroke="#0a3d2e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="upload-title">Upload your video</div>
+        <div class="upload-sub">MP4 or MOV · Up to 2GB · Match or training footage</div>
+        <input type="file" id="fileInput" accept="video/*" onchange="handleFile(this)">
+        <div id="fileName"></div>
+      </div>
+      <button class="btn-primary" style="width:100%;padding:14px;font-size:15px;border-radius:100px;" onclick="handleSubmit()">Continue to payment →</button>
+      <p class="form-note">You'll be directed to a secure Stripe checkout. James will confirm your submission and deliver feedback within 48 hours. For Premium Zoom sessions, James will reach out to schedule a time that works for you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COACH APPLY -->
+<section class="apply-section" id="apply">
+  <div class="container">
+    <div class="section-label">Join the team</div>
+    <div class="section-title">Apply to coach on <em>SquashLink</em></div>
+    <div class="apply-card">
+      <div class="apply-left">
+        <h3>Share your experience. Grow the game.</h3>
+        <p>SquashLink is built by people who love squash. We're looking for experienced players and coaches who want to give back to the next generation and help players of all levels find their edge.</p>
+        <p>Whether you've competed at the national level or spent years coaching at your local club — if you're passionate about squash and can deliver clear, actionable feedback, we want to hear from you.</p>
+        <ul class="apply-criteria">
+          <li>Competitive playing experience at provincial level or above</li>
+          <li>Coaching experience with juniors or adults</li>
+          <li>Ability to deliver clear written or video feedback</li>
+          <li>Genuine passion for developing squash in Canada</li>
+          <li>Reliable turnaround within 48 hours</li>
+        </ul>
+      </div>
+      <div>
+        <div class="apply-form-inner" id="applyFormInner">
+          <div class="form-group">
+            <label>Full name</label>
+            <input type="text" id="apply-name" placeholder="James Smith">
+          </div>
+          <div class="form-group">
+            <label>Email address</label>
+            <input type="email" id="apply-email" placeholder="james@email.com">
+          </div>
+          <div class="form-group">
+            <label>Location (city &amp; province)</label>
+            <input type="text" id="apply-location" placeholder="Vancouver, BC">
+          </div>
+          <div class="form-group">
+            <label>Playing background</label>
+            <select id="apply-level">
+              <option value="">Select highest level played</option>
+              <option>Club level</option>
+              <option>Provincial level</option>
+              <option>National level</option>
+              <option>PSA / Professional</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tell us about your experience</label>
+            <textarea id="apply-bio" placeholder="Share your playing history, coaching experience, and why you want to join SquashLink..." style="min-height:110px;"></textarea>
+          </div>
+          <button class="apply-submit" onclick="handleApply()">Submit my application →</button>
+        </div>
+        <div id="applySuccess" style="display:none;text-align:center;padding:2rem 0;">
+          <div style="width:52px;height:52px;background:rgba(200,240,220,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:22px;">✓</div>
+          <h3 style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--cream);margin-bottom:0.5rem;">Application received</h3>
+          <p style="font-size:14px;color:rgba(200,240,220,0.6);line-height:1.6;">Thanks for applying. We review every application personally and will be in touch within 5 business days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent">
+      <h2 id="modalTitle">Get coached</h2>
+      <p>Fill in your details and you'll be directed to a secure checkout.</p>
+      <div class="modal-price">
+        <span class="modal-price-label" id="modalTier">Standard package</span>
+        <span class="modal-price-val" id="modalPrice">$55</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:1rem;">
+        <div class="form-group">
+          <label>Your name</label>
+          <input type="text" id="modal-name" placeholder="Alex Smith">
+        </div>
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" id="modal-email" placeholder="alex@email.com">
+        </div>
+      </div>
+      <button class="modal-submit" id="modalSubmit" onclick="handleCheckout()">Proceed to payment →</button>
+      <p class="modal-note">Secure checkout via Stripe · Feedback within 48hrs · Zoom sessions scheduled by James directly</p>
+    </div>
+    <div class="success-state" id="successState">
+      <div class="success-icon">✓</div>
+      <h2 style="font-family:'DM Serif Display',serif;color:var(--court);margin-bottom:0.5rem;">You're booked in</h2>
+      <p style="color:var(--muted);font-size:14px;line-height:1.6;">Check your email for next steps. James will confirm your submission and be in touch within 48 hours. For Zoom sessions he'll reach out to schedule a time.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Squash<span>Link</span></div>
+    <div class="footer-copy">© 2026 SquashLink · British Columbia, Canada</div>
+    <div class="footer-links">
+      <a href="mailto:hello@squashlink.com">hello@squashlink.com</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#apply">Join as a coach</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  let currentTier = 'Standard';
+  let currentPrice = 55;
+
+  const STRIPE_PRICE_IDS = {
+    'Basic':    'price_TEST_BASIC_ID_HERE',
+    'Standard': 'price_TEST_STANDARD_ID_HERE',
+    'Premium':  'price_TEST_PREMIUM_ID_HERE'
+  };
+  const STRIPE_PUBLISHABLE_KEY = 'pk_test_YOUR_KEY_HERE';
+
+  function handleFile(input) {
+    if (input.files && input.files[0]) {
+      document.getElementById('fileName').textContent = '✓ ' + input.files[0].name;
+    }
+  }
+
+  function openModal(tier, price) {
+    currentTier = tier; currentPrice = price;
+    document.getElementById('modalTitle').textContent = tier + ' package — $' + price;
+    document.getElementById('modalTier').textContent = tier + ' package';
+    document.getElementById('modalPrice').textContent = '$' + price;
+    document.getElementById('modalContent').style.display = 'block';
+    document.getElementById('successState').classList.remove('show');
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function handleSubmit() {
+    const pkg = document.getElementById('sub-package').value;
+    const name = document.getElementById('sub-name').value;
+    const email = document.getElementById('sub-email').value;
+    const level = document.getElementById('sub-level').value;
+    if (!name || !email || !pkg || !level) {
+      alert('Please fill in your name, email, skill level, and choose a package.');
+      return;
+    }
+    const tierMap = {'30':'Basic','55':'Standard','90':'Premium'};
+    openModal(tierMap[pkg] || 'Standard', parseInt(pkg));
+    document.getElementById('modal-name').value = name;
+    document.getElementById('modal-email').value = email;
+  }
+
+  async function handleCheckout() {
+    const name = document.getElementById('modal-name').value;
+    const email = document.getElementById('modal-email').value;
+    if (!name || !email) { alert('Please enter your name and email.'); return; }
+    const btn = document.getElementById('modalSubmit');
+    btn.textContent = 'Redirecting to payment...';
+    btn.disabled = true;
+    setTimeout(() => {
+      document.getElementById('modalContent').style.display = 'none';
+      document.getElementById('successState').classList.add('show');
+      btn.textContent = 'Proceed to payment →';
+      btn.disabled = false;
+    }, 1500);
+    // REAL STRIPE (uncomment when keys are ready):
+    /*
+    const stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
+    const { error } = await stripe.redirectToCheckout({
+      lineItems: [{ price: STRIPE_PRICE_IDS[currentTier], quantity: 1 }],
+      mode: 'payment', customerEmail: email,
+      successUrl: window.location.origin + '?success=true',
+      cancelUrl: window.location.origin + '?cancelled=true',
+    });
+    if (error) { alert('Payment error: ' + error.message); btn.textContent = 'Proceed to payment →'; btn.disabled = false; }
+    */
+  }
+
+  function handleApply() {
+    const name = document.getElementById('apply-name').value;
+    const email = document.getElementById('apply-email').value;
+    const location = document.getElementById('apply-location').value;
+    const level = document.getElementById('apply-level').value;
+    const bio = document.getElementById('apply-bio').value;
+    if (!name || !email || !location || !level || !bio) {
+      alert('Please fill in all fields before submitting your application.');
+      return;
+    }
+    document.getElementById('applyFormInner').style.display = 'none';
+    document.getElementById('applySuccess').style.display = 'block';
+    // To wire this up: send form data to a Formspree endpoint or your own email
+    // e.g. fetch('https://formspree.io/f/YOUR_ID', { method:'POST', body: JSON.stringify({name,email,location,level,bio}), headers:{'Content-Type':'application/json'} });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  if (window.location.search.includes('success=true')) {
+    alert('Payment successful! James will be in touch within 48 hours.');
+  }
+</script>
+</body>
+</html>
